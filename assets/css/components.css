@@ -1584,9 +1584,10 @@
 
 @media (max-width: 960px) {
 	.pv-hero-grid { grid-template-columns: 1fr; }
-	.pv-layout { grid-template-columns: 1fr; gap: var(--space-32); }
+	.pv-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
 	.pv-toc { position: static; }
 	.pv-toc-bar { display: none; }
+	.pv-table td:last-child { white-space: normal; }
 	.pv-sec { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) { .pv-steps { grid-template-columns: 1fr; gap: var(--space-32); } }
