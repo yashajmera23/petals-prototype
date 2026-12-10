@@ -297,6 +297,12 @@ if (why) {
 			panels[k].classList.toggle('is-active', on);
 		});
 		if (focus) tabs[current].focus();
+		// Phones show the tabs as a sideways chip row: keep the lit chip in view without moving the page.
+		const row = why.querySelector('.why-index');
+		if (row && row.scrollWidth > row.clientWidth) {
+			const li = tabs[current].parentElement;
+			row.scrollTo({ left: li.offsetLeft - (row.clientWidth - li.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+		}
 		schedule();
 	}
 	function schedule() {
@@ -537,11 +543,19 @@ if (applyForm) {
 		const results = fields.map(check);
 		const firstBad = fields[results.indexOf(false)];
 		if (firstBad) { firstBad.focus(); return; }
+		// Real send through FormSubmit; it returns the visitor to this page with ?applied=1.
+		const role = applyForm.elements.role.value || 'General application';
+		applyForm.elements._subject.value = `Job application: ${role} (PETALS website)`;
+		applyForm.elements._next.value = `${location.origin}${location.pathname}?applied=1#apply`;
+		applyForm.querySelector('[type="submit"]').disabled = true;
+		HTMLFormElement.prototype.submit.call(applyForm);
+	});
+	if (new URLSearchParams(location.search).has('applied')) {
 		applyForm.hidden = true;
 		const done = document.querySelector('.apply-done');
 		done.hidden = false;
 		done.focus();
-	});
+	}
 }
 
 // How We Work page, stage ruler: marks the stage crossing the middle of the screen and fills
@@ -555,11 +569,39 @@ if (ruler) {
 		links.forEach((a) => a.classList.toggle('is-done', Number(a.dataset.stage) < n));
 		fill.style.transform = `scaleX(${(n / links.length).toFixed(3)})`;
 	};
+	// Phones show the stages as one swipe row, so there the row's scroll position sets the stage.
+	const phone = window.matchMedia('(max-width: 600px)');
 	const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-		if (e.isIntersecting) setStage(Number(e.target.id.split('-')[1]));
+		if (e.isIntersecting && !phone.matches) setStage(Number(e.target.id.split('-')[1]));
 	}), { rootMargin: '-45% 0px -45% 0px' });
 	links.forEach((a) => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) io.observe(t); });
 	setStage(0);
+	const row = document.querySelector('.hw-steps .steps');
+	if (row) {
+		const items = [...row.children];
+		const sync = () => {
+			if (!phone.matches) return;
+			const left = row.getBoundingClientRect().left;
+			let n = 0;
+			items.forEach((s, i) => { if (s.getBoundingClientRect().left - left < row.clientWidth * 0.5) n = i; });
+			setStage(n + 1);
+			items.forEach((s, i) => s.classList.toggle('is-current', i === n));
+		};
+		row.addEventListener('scroll', sync, { passive: true });
+		phone.addEventListener('change', sync);
+		sync();
+		links.forEach((a) => a.addEventListener('click', (e) => {
+			if (!phone.matches) return;
+			const t = document.getElementById(a.getAttribute('href').slice(1));
+			if (!t) return;
+			e.preventDefault();
+			// One smooth scroll at a time: a page scroll would cut a smooth row scroll short.
+			const top = row.getBoundingClientRect().top + window.scrollY - document.querySelector('.stage-ruler').offsetHeight - 70;
+			const pageMoves = Math.abs(window.scrollY - top) > 40;
+			row.scrollTo({ left: row.scrollLeft + t.getBoundingClientRect().left - row.getBoundingClientRect().left - parseFloat(getComputedStyle(row).paddingLeft), behavior: pageMoves ? 'auto' : 'smooth' });
+			if (pageMoves) window.scrollTo({ top, behavior: 'smooth' });
+		}));
+	}
 }
 
 // Insights: category chips and search filter the cards together; an empty result shows a note.
@@ -668,14 +710,24 @@ if (wiz) {
 	wiz.addEventListener('submit', (e) => {
 		e.preventDefault();
 		if (!validate(pages[page])) return;
+		// Real send through FormSubmit; it returns the visitor to this page with ?sent=1.
+		// The chosen services go as one line, so the checkboxes themselves are not sent.
+		const boxes = [...wiz.querySelectorAll('input[name="service"]')];
+		wiz.elements.services.value = boxes.filter((b) => b.checked).map((b) => b.value).join(', ');
+		boxes.forEach((b) => { b.disabled = true; });
+		wiz.elements._next.value = `${location.origin}${location.pathname}?sent=1`;
+		submit.disabled = true;
+		HTMLFormElement.prototype.submit.call(wiz);
+	});
+	show(0);
+	if (new URLSearchParams(location.search).has('sent')) {
 		wiz.hidden = true;
 		document.querySelector('.wiz-steps').hidden = true;
 		document.querySelector('.wiz-bar').hidden = true;
 		const done = document.querySelector('.wiz-done');
 		done.hidden = false;
 		done.focus();
-	});
-	show(0);
+	}
 }
 
 
@@ -907,3 +959,29 @@ if (galleries.length && typeof HTMLDialogElement === 'function') {
 		if (e.key === 'ArrowLeft') show(at - 1);
 	});
 }
+
+/* ---------- Service pages on phones: each "What we cover" group opens and closes like an app section ---------- */
+(function () {
+	const groups = [...document.querySelectorAll('.param-group')];
+	if (groups.length < 2) return;
+	const mq = window.matchMedia('(max-width: 600px)');
+	groups.forEach((g, i) => {
+		const head = g.querySelector('.param-group-head');
+		const list = g.querySelector('.param-list');
+		if (!head || !list) return;
+		if (!list.id) list.id = `param-list-${i + 1}`;
+		const btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = 'param-group-toggle';
+		btn.setAttribute('aria-controls', list.id);
+		btn.innerHTML = '<span class="pg-show">Show items</span><span class="pg-hide">Hide items</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+		head.appendChild(btn);
+		const set = (open) => {
+			btn.setAttribute('aria-expanded', String(open));
+			g.classList.toggle('is-closed', !open && mq.matches);
+		};
+		btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+		mq.addEventListener('change', () => set(btn.getAttribute('aria-expanded') === 'true'));
+		set(i === 0);
+	});
+})();

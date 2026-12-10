@@ -11,9 +11,9 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap">
 	<!-- Bump ?v= on these four links whenever CSS or JS changes, so browsers never pair new HTML with stale files -->
-	<link rel="stylesheet" href="assets/css/tokens.css?v=2026-12-09">
-	<link rel="stylesheet" href="assets/css/base.css?v=2026-12-09">
-	<link rel="stylesheet" href="assets/css/components.css?v=2026-12-09">
+	<link rel="stylesheet" href="assets/css/tokens.css?v=2026-12-10q">
+	<link rel="stylesheet" href="assets/css/base.css?v=2026-12-10q">
+	<link rel="stylesheet" href="assets/css/components.css?v=2026-12-10q">
 </head>
 <body>
 	<a class="skip-link" href="#main">Skip to content</a>
@@ -71,12 +71,12 @@
 					<h1 id="page-title">Let's Discuss Your <span class="mark">Project.</span></h1>
 					<p class="svc-lede">Share your requirements with PETALS Engineering Consultancy.</p>
 					<ul class="ct-details">
-						<li><span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><span class="ct-label">Email</span><span class="ct-value placeholder-light">[Official Business Email]</span></div><button class="ct-copy" type="button" aria-label="Copy email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="ct-copied">Copied</span></button></li>
+						<li><span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><span class="ct-label">Email</span><a class="ct-value" href="mailto:info@petalsengineering.com">info@petalsengineering.com</a></div><button class="ct-copy" type="button" aria-label="Copy email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="ct-copied">Copied</span></button></li>
 						<li><span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span><div><span class="ct-label">Phone</span><a class="ct-value" href="tel:+919696543351">+91-9696543351</a></div><button class="ct-copy" type="button" aria-label="Copy phone number"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="ct-copied">Copied</span></button></li>
 						<li><span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><div><span class="ct-label">Office</span><span class="ct-value">Plot no. 39(B), Padmavati Colony-A, Kings Road, Nirman Nagar, near Mansarovar Metro Station, Jaipur, Rajasthan 302019</span></div></li>
 					</ul>
 					<!-- Site-plan style location card; links out to Google Maps -->
-					<a class="ct-map" href="https://www.google.com/maps/search/?api=1&amp;query=Padmavati+Colony-A%2C+Kings+Road%2C+Nirman+Nagar%2C+Jaipur+302019" target="_blank" rel="noopener">
+					<a class="ct-map" href="https://www.google.com/maps/search/?api=1&amp;query=26.8814744%2C75.7508222" target="_blank" rel="noopener">
 						<svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="map-roads"><path d="M0 120C80 110 150 140 230 120S380 70 480 90"/><path d="M60 0C80 80 120 150 110 260"/><path d="M0 200C120 190 200 220 300 200S420 170 480 180"/><path d="M300 0C280 60 320 140 300 260"/><path d="M180 0L200 260"/></g><g class="map-pin" transform="translate(236 128)"><circle class="map-pulse" r="22"/><circle r="9"/><circle class="map-dot" r="3.5"/></g></svg>
 						<span class="ct-map-label"><b>Jaipur, Rajasthan</b><span>Nirman Nagar, near Mansarovar Metro · Open in Google Maps ↗</span></span>
 					</a>
@@ -91,7 +91,9 @@
 						<li><span>3</span>Scope</li>
 					</ol>
 					<div class="wiz-bar" aria-hidden="true"><span></span></div>
-					<form class="wiz" novalidate>
+					<!-- Sends through FormSubmit to info@petalsengineering.com. The first submission sends a one-time activation email to that inbox. -->
+					<form class="wiz" action="https://formsubmit.co/info@petalsengineering.com" method="POST" novalidate>
+						<input type="hidden" name="_subject" value="New project enquiry from the PETALS website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value=""><input type="hidden" name="services" value=""><div class="hp-field" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 						<fieldset class="wiz-page is-current" data-page="1">
 							<legend>About you</legend>
 							<div class="wiz-grid">
@@ -155,7 +157,7 @@
 			<div class="footer-top">
 				<div class="footer-brand">
 					<a class="brand" href="index.html" aria-label="PETALS Engineering Consultancy, home">
-						<img src="assets/img/brand/petals-logo-line-on-dark.webp?v=2026-12-09" width="617" height="860" alt="" loading="lazy">
+						<img src="assets/img/brand/petals-logo-line-on-dark.webp?v=2026-12-10q" width="617" height="860" alt="" loading="lazy">
 					</a>
 					<p class="footer-tagline">Engineering Precision. From Ground to Design.</p>
 					<!-- Social links: URLs awaited from PETALS -->
@@ -183,7 +185,7 @@
 				<div class="footer-col">
 					<h2 class="footer-heading">Contact</h2>
 					<ul>
-						<li><span class="placeholder" title="Awaiting the verified address from PETALS">[Official Email]</span></li>
+						<li><a href="mailto:info@petalsengineering.com">info@petalsengineering.com</a></li>
 						<li><a href="tel:+919696543351">+91-9696543351</a></li>
 						<li>Plot no. 39(B), Padmavati Colony-A, Kings Road, Nirman Nagar, near Mansarovar Metro Station, Jaipur, Rajasthan 302019</li>
 					</ul>
@@ -197,6 +199,6 @@
 		</div>
 	</footer>
 
-	<script src="assets/js/main.js?v=2026-12-09" defer></script>
+	<script src="assets/js/main.js?v=2026-12-10q" defer></script>
 </body>
 </html>

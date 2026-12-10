@@ -2561,3 +2561,268 @@
 .job-reqs dd { margin: var(--space-8) 0 0; color: var(--color-text-quiet); }
 @media (max-width: 760px) { .job-cols { grid-template-columns: minmax(0, 1fr); } }
 .job-cols h4 { margin: 0; }
+
+/* ---------- Forms: spam trap (FormSubmit honeypot) ---------- */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Phones: app-like layout (Dec 2026) ----------
+   Card lists become side-swipe rows, the footer and spacing tighten. Desktop is untouched. */
+@media (max-width: 600px) {
+	:root { --section-gap: 48px; }
+	.section-head { margin-bottom: var(--space-20); }
+
+	/* Swipe rows: one card and a peek of the next */
+	.service-grid, .industry-grid, .related-grid, .gallery-grid, .ar-related .ins-grid {
+		display: flex;
+		gap: var(--space-12);
+		margin-inline: calc(-1 * var(--gutter));
+		padding: 2px var(--gutter) var(--space-8);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--gutter);
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+	}
+	.service-grid::-webkit-scrollbar, .industry-grid::-webkit-scrollbar, .related-grid::-webkit-scrollbar,
+	.gallery-grid::-webkit-scrollbar, .ar-related .ins-grid::-webkit-scrollbar { display: none; }
+	.service-grid > *, .industry-grid > *, .related-grid > *, .gallery-grid > *, .ar-related .ins-grid > * {
+		flex: 0 0 78%;
+		scroll-snap-align: start;
+	}
+	.industry-grid > li { min-height: 300px; }
+	.gallery-grid > li { flex-basis: 84%; }
+	.service-card h3 { font-size: 19px; }
+	.service-card-foot { padding: var(--space-12) var(--space-16) var(--space-16); }
+
+	/* Insights library: compact rows, thumbnail beside the title */
+	.ins-library .ins-grid { gap: var(--space-12); }
+	.ins-library .ins-grid a, .ins-library .ins-grid:not(.is-filtered) .ins-feature a {
+		display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto;
+	}
+	.ins-library .ins-cover, .ins-library .ins-grid:not(.is-filtered) .ins-feature .ins-cover { aspect-ratio: auto; height: 100%; min-height: 0; }
+	.ins-library .ins-body, .ins-library .ins-grid:not(.is-filtered) .ins-feature .ins-body { padding: var(--space-12) var(--space-16); gap: 6px; }
+	.ins-library .ins-body h2, .ins-library .ins-grid:not(.is-filtered) .ins-feature h2 { font-size: 17px; line-height: 1.2; }
+	.ins-library .ins-body p { display: none; }
+
+	/* Careers: tighter role cards */
+	.job-list { gap: var(--space-8); }
+	.job-card summary { padding: var(--space-16); gap: 6px var(--space-12); }
+	.job-card h3 { font-size: 20px; }
+	.job-apply { margin: 0 var(--space-16) var(--space-16); }
+	.job-body { padding: 0 var(--space-16) var(--space-20); }
+
+	/* Service pages: denser "What we cover" rows */
+	.svc-scope details summary { padding-block: 12px; }
+
+	/* Footer: logo beside the tagline, links in two columns */
+	.footer-top { grid-template-columns: 1fr 1fr; gap: var(--space-24) var(--space-16); padding-block: var(--space-32) var(--space-24); }
+	.footer-brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-16); }
+	.footer-brand .brand { grid-row: span 2; }
+	.site-footer .brand img { height: 96px; }
+	.footer-tagline { margin-top: 0; font-size: var(--text-body-sm); }
+	.footer-social { margin-top: var(--space-8); }
+	.footer-social a { width: 34px; height: 34px; }
+	.footer-heading { margin-bottom: var(--space-8); font-size: 17px; }
+	.footer-col ul { gap: 6px; font-size: var(--text-body-sm); }
+	.footer-col:last-child { grid-column: 1 / -1; }
+	.footer-bottom { padding: var(--space-16) 0 var(--space-20); }
+}
+@media (max-width: 600px) {
+	/* PETALS letters: one swipe row instead of three tall rows */
+	.principles {
+		display: flex; gap: var(--space-12);
+		margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--space-8);
+		overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+	}
+	.principles::-webkit-scrollbar { display: none; }
+	.principles li, .principles li:nth-child(-n + 3), .principles li:nth-child(3) {
+		flex: 0 0 64%; scroll-snap-align: start;
+		padding: var(--space-16); border: 1px solid var(--on-dark-line); border-radius: var(--radius-modal);
+	}
+	.about-statement { font-size: 22px; line-height: 1.3; }
+}
+@media (max-width: 600px) {
+	/* Hero model: a shorter scroll to play the same animation */
+	.hero.is-pinned .hero-track { height: calc(var(--stage-h) + 70svh); }
+}
+/* Service pages: group toggle, shown on phones only (main.js adds the button) */
+.param-group-toggle { display: none; }
+@media (max-width: 600px) {
+	.param-group { padding-block: var(--space-20); gap: var(--space-12); }
+	.param-group-head { position: static; }
+	.param-group-toggle {
+		display: inline-flex; align-items: center; gap: 6px; margin-top: 2px;
+		padding: 8px 14px; border: 1px solid var(--line-hairline); border-radius: 999px;
+		background: var(--surface-card); color: var(--color-ink); font: inherit; font-size: var(--text-body-sm); font-weight: var(--weight-strong); cursor: pointer;
+	}
+	.param-group-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease); }
+	.param-group-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+	.param-group-toggle .pg-hide, .param-group-toggle[aria-expanded="true"] .pg-show { display: none; }
+	.param-group-toggle[aria-expanded="true"] .pg-hide { display: inline; }
+	.param-group.is-closed .param-list { display: none; }
+}
+
+/* ---------- Phones: About and How We Work as swipe rows (Dec 2026) ---------- */
+@media (max-width: 600px) {
+	.commit-list, .dm-list, .hp-list, .hw-steps .steps {
+		display: flex; gap: var(--space-12);
+		margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) var(--space-8);
+		overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+		overscroll-behavior-x: contain; scrollbar-width: none; border-top: 0;
+	}
+	.commit-list::-webkit-scrollbar, .dm-list::-webkit-scrollbar, .hp-list::-webkit-scrollbar, .hw-steps .steps::-webkit-scrollbar { display: none; }
+	.commit-list > li, .dm-list > li, .hp-list > li, .hw-steps .steps > li { flex: 0 0 80%; scroll-snap-align: start; }
+
+	/* About: Commitment and Delivery model rows become cards */
+	.commit-list li, .commit-list li:first-child {
+		grid-template-columns: 1fr; align-items: start; gap: var(--space-8);
+		padding: var(--space-16); border: 1px solid var(--line-hairline); border-radius: var(--radius-modal); background: var(--surface-card);
+	}
+	.commit-icon { width: 44px; height: 44px; }
+	.commit-list h3 { font-size: 20px; }
+	.commit-list p { font-size: var(--text-body-sm); }
+	.dm-list li { padding: var(--space-16); border: 1px solid var(--line-hairline); border-radius: var(--radius-modal); background: var(--surface-card); }
+	.about-seq { max-width: 280px; }
+	.founder-photo { max-width: 260px; }
+
+	/* About: Why PETALS tabs become a chip row above the panel */
+	.why-index { display: flex; gap: var(--space-8); overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--space-8); border-top: 0; scrollbar-width: none; }
+	.why-index::-webkit-scrollbar { display: none; }
+	.why-index li { flex: none; border-bottom: 0; }
+	.why-tab { white-space: nowrap; padding: 8px 14px; border: 1px solid var(--line-hairline); border-radius: 999px; }
+	.why-tab .why-icon, .why-tab .why-count { display: none; }
+	.why-tab[aria-selected="true"] { background: var(--color-ink); color: var(--color-parchment); border-color: var(--color-ink); }
+
+	/* How We Work: one stage per swipe; the sticky stage bar above shows which */
+	.hw-steps .steps > li { flex-basis: 88%; display: block; }
+	.hw-steps .step-num { display: none; }
+	.hp-list li, .hp-list li + li { padding: var(--space-16); border: 1px solid color-mix(in oklab, var(--color-parchment) 14%, transparent); border-radius: var(--radius-modal); }
+	.hp-list li:last-child { border-right: 1px solid color-mix(in oklab, var(--color-parchment) 14%, transparent); }
+}
+@media (max-width: 600px) {
+	/* Working principles cards: even inset (overrides the older padding-left: 0 !important) */
+	.hp-list { margin-top: var(--space-20); }
+	.hp-list li, .hp-list li + li { padding: var(--space-20) !important; display: grid; align-content: start; }
+	.hp-list li::after { left: var(--space-20) !important; right: var(--space-20); }
+	.hp-icon { width: 44px; height: 44px; }
+	.hp-icon svg { width: 24px; height: 24px; }
+	.hp-list h3 { margin-top: var(--space-16); }
+}
+@media (max-width: 600px) {
+	/* Working principles: icon beside the heading, text below both */
+	.hp-list li, .hp-list li + li { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-12); }
+	.hp-list h3 { margin-top: 0; }
+	.hp-list p { grid-column: 1 / -1; margin-top: var(--space-12); }
+}
+@media (max-width: 600px) {
+	/* Slideshow controls: thumb-sized targets (40px), same look */
+	.band-arrow, .band-pause { width: 40px; height: 40px; }
+	.band-dots { gap: 4px; }
+	.band-dot { width: 22px; height: 40px; }
+	.band-dot::before, .band-dot::after { top: 19px; }
+}
+@media (max-width: 600px) {
+	/* Why PETALS: chips above the panel, no desktop indicator line */
+	.why-layout { gap: var(--space-12); }
+	.why-index { order: -1; position: relative; }
+	.why-tab, .why-tab[aria-selected='true'] { width: auto; padding: 8px 14px; font-size: 15px; }
+	.why-tab::before, .why-tab::after { display: none; }
+}
+@media (max-width: 600px) {
+	/* Footer: quick links in two columns */
+	.footer-col:first-of-type ul, nav.footer-col ul { grid-template-columns: 1fr 1fr; column-gap: var(--space-16); }
+	/* About: smaller founder portrait */
+	.founder { gap: var(--space-20); }
+	.founder-photo { max-width: 180px; }
+	.founder-photo figcaption { display: none; }
+}
+
+/* ---------- Form selects: own chevron with an even gap; styled open list where the browser allows ---------- */
+.field select {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-right: 44px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239c5f33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+	background-size: 16px 16px;
+	cursor: pointer;
+	text-overflow: ellipsis;
+}
+.field select:hover { border-color: var(--color-ash); }
+@supports (appearance: base-select) {
+	.field select, .field select::picker(select) { appearance: base-select; }
+	.field select { display: flex; align-items: center; background-image: none; padding-right: 14px; }
+	.field select::picker-icon {
+		content: ""; width: 16px; height: 16px; margin-left: auto; padding-left: 0;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239c5f33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px no-repeat;
+		transition: rotate 200ms var(--ease);
+	}
+	.field select:open::picker-icon { rotate: 180deg; }
+	.field select:open { border-color: var(--color-ink); }
+	.field select::picker(select) {
+		margin-top: 6px;
+		padding: 6px;
+		border: 1px solid var(--line-hairline);
+		border-radius: var(--radius-modal);
+		background: var(--color-parchment);
+		box-shadow: 0 18px 40px -12px color-mix(in oklab, var(--color-ink) 35%, transparent);
+		max-height: min(360px, 60svh);
+	}
+	.field select option {
+		display: flex; align-items: center; gap: 10px;
+		padding: 10px 12px; border-radius: var(--radius);
+		color: var(--color-ink); font-size: var(--text-body-sm); line-height: 1.3; cursor: pointer;
+	}
+	.field select option:hover, .field select option:focus-visible { background: var(--surface-elevated); outline: none; }
+	.field select option:checked { background: color-mix(in oklab, var(--color-copper) 16%, var(--color-parchment)); font-weight: var(--weight-strong); }
+	.field select option::checkmark { order: 1; margin-left: auto; color: var(--color-accent); }
+	.field select option:first-child:not(:checked) { color: var(--color-text-quiet); }
+}
+@supports (appearance: base-select) {
+	/* The open list matches the field's width; long names wrap */
+	.field select::picker(select) { width: anchor-size(width); max-width: calc(100vw - 2 * var(--gutter)); }
+	.field select option { white-space: normal; }
+}
+
+/* ---------- Footer on phones: separated groups with room to breathe (Dec 2026) ---------- */
+@media (max-width: 600px) {
+	.footer-top { grid-template-columns: 1fr; gap: 0; padding-block: var(--space-32) 0; }
+	.footer-top > * { padding-block: var(--space-24); border-top: 1px solid color-mix(in oklab, var(--color-parchment) 12%, transparent); }
+	.footer-top > :first-child { padding-top: 0; border-top: 0; }
+	.footer-brand { column-gap: var(--space-20); }
+	.site-footer .brand img { height: 88px; }
+	.footer-tagline { color: color-mix(in oklab, var(--color-parchment) 78%, transparent); line-height: 1.5; }
+	.footer-social { margin-top: var(--space-12); gap: var(--space-12); }
+	.footer-social a { width: 38px; height: 38px; }
+
+	.footer-heading { margin-bottom: var(--space-12); font-size: var(--text-meta); font-weight: var(--weight-strong); letter-spacing: 0.02em; color: var(--color-copper); }
+	.footer-col ul { gap: 0; font-size: var(--text-body); }
+	.footer-col ul a { display: block; padding-block: 8px; }
+	nav.footer-col ul { grid-template-columns: 1fr 1fr; column-gap: var(--space-24); }
+
+	/* Contact: email and phone as clear tap rows, the address quieter */
+	.footer-col:last-child li:last-child { margin-top: var(--space-8); max-width: 34ch; font-size: var(--text-body-sm); line-height: 1.6; color: color-mix(in oklab, var(--color-parchment) 70%, transparent); }
+
+	.footer-bottom { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-20) 0 var(--space-24); font-size: 12.5px; }
+	.footer-bottom p { color: color-mix(in oklab, var(--color-parchment) 62%, transparent); max-width: 26ch; line-height: 1.5; }
+	.footer-bottom a { flex: none; padding-block: 8px; }
+}
+@media (max-width: 600px) {
+	/* Footer dividers drawn as a rule above each group, not as a border on it */
+	.footer-top > * { position: relative; border-top: 0; }
+	.footer-top > * + *::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: color-mix(in oklab, var(--color-parchment) 12%, transparent); }
+}
+@media (max-width: 600px) {
+	/* Careers team cards: square tiles; the founder tile holds its initials and note without dead space */
+	.tm-card { width: 64vw; }
+	.tm-photo, .tm-join a { aspect-ratio: 1 / 1; }
+	.tm-founder { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: var(--space-16); }
+	.tm-founder .tm-initials { font-size: 44px; line-height: 1; }
+	.tm-founder .tm-note { position: static; padding: 0; background: none; opacity: 1; transform: none; font-size: 13px; color: color-mix(in oklab, var(--color-parchment) 82%, transparent); }
+	.tm-join a { padding: var(--space-16); }
+	.tm-join h3 { font-size: 24px; }
+	.tm-tag { margin-top: var(--space-12); }
+}
+/* Team row: snapped cards keep the page margin instead of sitting on the screen edge */
+.team-viewport { scroll-padding-inline: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter))); }
